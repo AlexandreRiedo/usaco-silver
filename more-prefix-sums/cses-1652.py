@@ -25,3 +25,13 @@ for _ in range(q):
 
     # print(ans)
     rprint(f"{ans=}")
+
+"""
+Hint 1. In 1D, pre[i] answers one specific question: 
+how many trees are there from the start up to i? 
+Every range is then built from ranges that begin at the start. 
+Your flattened array keeps that 1D meaning, where "up to here" 
+follows reading order. 
+What would "from the start up to here" mean as a shape in a grid, 
+if "here" is a cell $(y, x)$?
+"""
