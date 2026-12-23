@@ -1,30 +1,31 @@
-import itertools
-
-from rich import print as rprint
-
 n, q = map(int, input().split())
 
 forest = []
 for _ in range(n):
     forest.append([*input()])
 
-pre = list(itertools.accumulate((x == "*" for row in forest for x in row), initial=0))
+pre = [[0 for _ in range(n + 1)]]
+for y in range(1, n + 1):
+    row = [0]
+    for x in range(1, n + 1):
+        score = (forest[y - 1][x - 1] == "*") + row[x - 1]
+        row.append(score)
 
-rprint(f"{pre=}")
-for idx in range(n):
-    rprint(*pre[1 + n * idx : 1 + n * (idx + 1)])
+    for x in range(1, n + 1):
+        row[x] += pre[y - 1][x]
+    pre.append(row)
+
 
 for _ in range(q):
-    y1, x1, y2, x2 = (int(x) - 1 for x in input().split())
-    ans = 0
+    y1, x1, y2, x2 = (int(x) for x in input().split())
 
-    for idx_row in range(y1, y2 + 1):
-        r = pre[n * idx_row + 1 + x2]
-        l = pre[n * idx_row + x1]
-        ans += r - l
+    base = pre[y2][x2]
+    top_left = pre[y1 - 1][x1 - 1]
+    left = pre[y2][x1 - 1] - top_left
+    top = pre[y1 - 1][x2] - top_left
 
-    # print(ans)
-    rprint(f"{ans=}")
+    ans = base - (top_left + left + top)
+    print(ans)
 
 """
 Hint 1. In 1D, pre[i] answers one specific question: 
@@ -33,5 +34,5 @@ Every range is then built from ranges that begin at the start.
 Your flattened array keeps that 1D meaning, where "up to here" 
 follows reading order. 
 What would "from the start up to here" mean as a shape in a grid, 
-if "here" is a cell $(y, x)$?
+if "here" is a cell (y, x)?
 """
