@@ -18,3 +18,5 @@ for idx, a in enumerate(pre):
         ans = max(ans, b - s)
 
 print(ans)
+
+# TODO: Digest the proper solutions instead of my shitty one
